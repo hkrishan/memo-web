@@ -7,6 +7,18 @@ export const metadata: Metadata = {
   title: "Memo — memories, shared with the people who were there",
   description:
     "Memo gives every trip, party and era its own quiet page — photos and videos in full quality, behind a link you control.",
+  openGraph: {
+    title: "Memo — memories, shared with the people who were there",
+    description:
+      "Every trip, party and era gets its own quiet page — photos and videos in full quality, behind a link you control.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Memo — memories, shared with the people who were there",
+    description:
+      "Every trip, party and era gets its own quiet page — photos and videos in full quality, behind a link you control.",
+  },
 };
 
 // TODO: point at the App Store listing once it's live.
@@ -32,6 +44,25 @@ const FEATURES = [
     icon: <SparkIcon />,
     title: "No feed, no noise",
     body: "No followers, no algorithm, no ads. Just the people who were there, and the memory itself.",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Who can see my page?",
+    a: "Only the people you let in. Every page starts locked — viewers sign in with their Memo account or use a page password you hand out, and you can open a page up whenever you like.",
+  },
+  {
+    q: "Do photos lose quality?",
+    a: "No. Photos and videos keep their original resolution and true aspect ratio — nothing gets cropped or compressed into a grid.",
+  },
+  {
+    q: "Do my friends need the app?",
+    a: "No. A Memo page is a normal link that opens in any browser — friends just sign in, or type the password you shared.",
+  },
+  {
+    q: "What does it cost?",
+    a: "Memo is in early access — request an invite and we'll get you set up.",
   },
 ];
 
@@ -161,7 +192,7 @@ export default function Home() {
               <i />
               <i />
             </span>
-            <span className="lp-url">memo.app/@maya</span>
+            <span className="lp-url">memo · @maya</span>
           </div>
           <div className="lp-browser-body">
             <div className="lp-preview-head">
@@ -200,6 +231,28 @@ export default function Home() {
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="lp-faq lp-wrap">
+        <span className="lp-eyebrow" data-reveal>
+          Questions
+        </span>
+        <h2 className="lp-section-title" data-reveal>
+          Good to know
+        </h2>
+        <div className="lp-faq-list" data-reveal>
+          {FAQS.map((f) => (
+            <details className="lp-faq-item" key={f.q}>
+              <summary>
+                {f.q}
+                <span className="lp-faq-plus" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
           ))}
         </div>
       </section>

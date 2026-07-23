@@ -1658,3 +1658,122 @@ a.lp-brand {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* faq */
+
+.lp-faq {
+  padding-bottom: 92px;
+}
+
+.lp-faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 10px;
+}
+
+.lp-faq-item {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.lp-faq-item[open] {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.07);
+}
+
+.lp-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 999px;
+  background: #f2f2f5;
+  color: var(--muted);
+  font-size: 16px;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.lp-faq-item[open] .lp-faq-plus {
+  transform: rotate(45deg);
+  background: #111114;
+  color: #fff;
+}
+
+.lp-faq-item p {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: #55555c;
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* landing micro-interactions */
+
+.lp-p2,
+.lp-p3 {
+  transition: transform 0.45s cubic-bezier(0.22, 0.9, 0.3, 1.2);
+}
+
+.lp-stack:hover .lp-p2 {
+  transform: rotate(10deg) translate(42px, 14px);
+}
+
+.lp-stack:hover .lp-p3 {
+  transform: rotate(-11deg) translate(-42px, 22px);
+}
+
+.lp-tile {
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.lp-tile:hover {
+  transform: scale(1.03);
+  filter: brightness(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-p2,
+  .lp-p3,
+  .lp-tile {
+    transition: none;
+  }
+  .lp-tile:hover {
+    transform: none;
+  }
+}
+
+/* gentle anchor scrolling everywhere motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
